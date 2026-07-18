@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compass — AI Recommendation Engine</title>
+<meta name="description" content="Tell Compass what you love. It converges on five picks made for you." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wordmark">
+      <span class="wordmark-mark">◈</span>
+      <span>Compass</span>
+    </div>
+    <span class="topbar-tag">an AI recommendation engine</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">01 — Tell Compass what you love</p>
+      <h1>Point it at your taste.<br>It converges on five picks.</h1>
+      <p class="hero-sub">Movies, books, or a career path — describe what you're drawn to, and watch Compass line up recommendations made specifically for you, live.</p>
+    </section>
+
+    <section class="console" aria-label="Recommendation request">
+      <form id="recommend-form" class="console-form">
+        <div class="field-group" role="radiogroup" aria-label="Category">
+          <label class="field-label">Category</label>
+          <div class="chip-row" id="category-chips">
+            <button type="button" class="chip is-selected" data-value="movies" aria-pressed="true">Movies</button>
+            <button type="button" class="chip" data-value="books" aria-pressed="false">Books</button>
+            <button type="button" class="chip" data-value="careers" aria-pressed="false">Career paths</button>
+            <button type="button" class="chip" data-value="music" aria-pressed="false">Music</button>
+            <button type="button" class="chip" data-value="travel" aria-pressed="false">Travel</button>
+          </div>
+          <input type="hidden" id="category" value="movies" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="preferences">Your preferences</label>
+          <textarea
+            id="preferences"
+            name="preferences"
+            rows="4"
+            maxlength="2000"
+            placeholder="e.g. I loved Arrival and Blade Runner 2049 — slow, atmospheric sci-fi with big ideas. Not into horror or slapstick comedy."
+            required
+          ></textarea>
+          <div class="field-hint">
+            <span id="char-count">0</span> / 2000
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submit-btn">
+          <span class="btn-label">Converge on recommendations</span>
+          <span class="btn-compass" aria-hidden="true">◈</span>
+        </button>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="results" aria-label="Recommendations" id="results-section" hidden>
+      <p class="eyebrow">02 — Where the needle settled</p>
+      <div class="results-card">
+        <div class="stream-status" id="stream-status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="stream-status-text">Converging…</span>
+        </div>
+        <div class="stream-output" id="stream-output" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Compass · powered by Claude</span>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
